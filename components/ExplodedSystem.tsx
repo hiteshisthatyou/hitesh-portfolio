@@ -22,10 +22,10 @@ function SignalParticles({ progress }: { progress: MutableRefObject<number> }) {
     const tick = (time: number) => {
       refs.current.forEach((mesh, i) => {
         if (!mesh) return;
-        const t = (time * 0.00022 + i * 0.245) % 1;
+        const t = (time * 0.22 + i * 0.245) % 1;
         const spread = 0.35 + progress.current * 0.65;
         mesh.position.set(Math.sin(t * Math.PI * 2) * 1.05 * spread, (t - 0.5) * 4.2, Math.cos(t * Math.PI * 2) * 0.72);
-        const pulse = 0.65 + Math.sin(time * 0.003 + i) * 0.25;
+        const pulse = 0.65 + Math.sin(time * 3 + i) * 0.25;
         mesh.scale.setScalar(pulse);
       });
     };
