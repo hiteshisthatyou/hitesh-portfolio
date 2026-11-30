@@ -3226,3 +3226,24 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-career-stack-card .ed-career-proof strong{font-size:26px!important}
   .ed-career-stack-card .ed-career-proof span{font-size:10px!important}
 }
+
+
+/* Keep the cinematic chapter-to-chapter journey transition on phones too. */
+@media(max-width:760px){
+  .ed-journey-sequence{position:relative!important;height:340svh!important;min-height:1900px!important}
+  .ed-journey-stage{
+    position:sticky!important;top:0!important;height:100svh!important;min-height:560px!important;
+    display:grid!important;place-items:center!important;overflow:hidden!important;
+    padding:0!important;gap:0!important;
+  }
+  .ed-journey-scene{
+    position:absolute!important;inset:0!important;display:flex!important;
+    flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;
+    min-height:0!important;padding:28px 22px!important;
+    opacity:0;visibility:hidden;transform-origin:50% 50%;
+  }
+  .ed-journey-scene small{font-size:9px!important;line-height:1.6!important;margin-bottom:30px!important}
+  .ed-journey-scene h2{font-size:clamp(58px,16vw,112px)!important;line-height:.86!important;overflow-wrap:normal!important}
+  .ed-journey-scene-intro h2{font-size:clamp(48px,12vw,82px)!important}
+  .ed-journey-scene p{font-size:17px!important;line-height:1.4!important;margin-top:24px!important}
+}
