@@ -2711,3 +2711,11 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-horizontal-work .ed-work-track{height:auto;min-height:0;display:grid;gap:14px}
   .ed-horizontal-work .ed-horizontal-card{position:relative;inset:auto;min-height:420px}
 }
+
+
+/* The old native scroll-timeline must not compete with the GSAP stack. */
+.ed-horizontal-work .ed-work-track{
+  animation:none!important;
+  animation-timeline:auto!important;
+  transform:none!important;
+}
