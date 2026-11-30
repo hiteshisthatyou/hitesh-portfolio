@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import ProductLabTools from '@/components/ProductLabTools';
 
 export const metadata = {
   title: 'Labs & Tools | Hitesh Vishwakarma',
@@ -12,8 +13,8 @@ const groups = [
     title: 'Product Lab',
     intro: 'Explore product thinking through practical challenges, prioritisation and experience design.',
     links: [
-      { title: 'Product challenge lab', description: 'Work through product scenarios and structured problem-solving.', href: '/product-lab' },
-      { title: 'Decision studio', description: 'Evaluate impact, confidence and effort to make clearer product decisions.', href: '/decision-studio' }
+      { title: 'Product challenge lab', description: 'Work through product scenarios and structured problem-solving.', href: '#product-challenge' },
+      { title: 'Decision studio', description: 'Evaluate impact, confidence and effort to make clearer product decisions.', href: '#decision-studio' }
     ]
   },
   {
@@ -50,6 +51,7 @@ export default function LabsPage() {
         <div className="labs-group-head"><span>{group.index} / COLLECTION</span><h2>{group.title}</h2><p>{group.intro}</p></div>
         <div className="labs-cards">{group.links.map((item,i)=><Link className="labs-card" href={item.href} key={item.href}><small>{group.index}.{String(i+1).padStart(2,'0')}</small><h3>{item.title}</h3><p>{item.description}</p><b>Explore <span>↗</span></b></Link>)}</div>
       </section>)}
+      <ProductLabTools />
       <footer className="labs-footer"><span>HITESH VISHWAKARMA · LABS & TOOLS</span><Link href="/">Return to the portfolio ↗</Link></footer>
     </div>
   </main>;
