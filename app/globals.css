@@ -2628,3 +2628,17 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @media (prefers-reduced-motion:reduce){
   .ed-manifesto-scroll .ed-manifesto-title{position:relative;top:auto}
 }
+
+
+/* Sticky manifesto fix: the main editorial wrapper must not create an
+   overflow scroll container. overflow:clip clips paint without disabling
+   position:sticky in the chapter below. */
+.editorial-world{
+  overflow:clip!important;
+}
+.ed-manifesto-scroll{
+  overflow:visible!important;
+}
+@supports not (overflow:clip){
+  .editorial-world{overflow:visible!important}
+}
