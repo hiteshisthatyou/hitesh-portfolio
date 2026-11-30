@@ -2307,7 +2307,7 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @keyframes ed-scroll-paper{0%{transform:translate(-13%,4%) rotate(-8deg) rotateY(-25deg) scale(.8)}100%{transform:translate(-8%,-2%) rotate(350deg) rotateY(335deg) scale(1.15)}}
 @keyframes ed-scroll-paper-front{0%{transform:translate(8%,-1%) rotate(5deg) rotateY(25deg) scale(.8)}100%{transform:translate(13%,2%) rotate(-355deg) rotateY(-335deg) scale(1.12)}}
 @media(max-width:640px){.ed-work-heading{top:76px;min-height:175px;padding:38px 0 28px}.ed-work-heading h2{font-size:clamp(58px,16vw,90px)}.ed-section-label{top:64px}.ed-project{min-height:245px}.ed-photo-grid button:nth-child(2),.ed-photo-grid button:nth-child(3){margin-top:0}}
-@media(prefers-reduced-motion:reduce){.ed-section-label{position:relative;top:auto}.ed-work-heading{position:relative;top:auto;min-height:0}.ed-project,.ed-stats article,.ed-career-list article,.ed-photo-grid button,.ed-manifesto-grid>*,.ed-hero-copy>*{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.ed-section-label{position:relative;top:auto}.ed-work-heading{position:relative;top:auto;min-height:0}.ed-project,.ed-stats article,.ed-career-list article,.ed-manifesto-grid>*,.ed-hero-copy>*{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}}
 .motion-off .ed-project,.motion-off .ed-stats article,.motion-off .ed-career-list article,.motion-off .ed-photo-grid button,.motion-off .ed-manifesto-grid>*,.motion-off .ed-hero-copy>*{animation:none!important;opacity:1!important;filter:none!important;transform:none!important}
 
 /* 2026 editorial sequence: pinned manifesto, incoming project deck, paper career stack */
@@ -3057,8 +3057,4 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-photo .ed-photo-grid button img{height:calc(100% - 40px)}
   .ed-photo .ed-photo-grid button>span{flex-basis:40px;padding:12px}
 }
-@media(prefers-reduced-motion:reduce){
-  .ed-photo .ed-photo-grid{display:grid;height:auto;min-height:0;gap:12px}
-  .ed-photo .ed-photo-grid button{position:relative;inset:auto;width:100%;height:auto;min-height:280px;transform:none;opacity:1;visibility:visible}
-  .ed-photo .ed-photo-grid button img{height:320px}
-}
+
