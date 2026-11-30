@@ -2919,3 +2919,37 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-career-stack-card{position:relative;inset:auto;display:grid;min-height:500px;opacity:1!important;visibility:visible!important;transform:none!important}
   .ed-career-stack-card .ed-career-notes{opacity:1!important;visibility:visible!important;transform:none!important}
 }
+
+
+/* One-word-at-a-time photographic manifesto. */
+.ed-world-sequence{position:relative;height:100vh;min-height:580px;overflow:visible}
+.ed-world-stage{
+  position:relative;height:100vh;min-height:580px;display:flex;align-items:center;
+  justify-content:center;overflow:hidden;background:#eee9e4;color:#171615;isolation:isolate;
+}
+.ed-world-kicker,.ed-world-index{
+  position:absolute;left:clamp(22px,5vw,72px);
+  font:10px 'DM Mono',monospace;letter-spacing:.14em;
+}
+.ed-world-kicker{top:clamp(24px,5vh,58px)}
+.ed-world-index{bottom:clamp(24px,5vh,58px)}
+.ed-world-words{position:relative;width:100%;height:1.15em;display:grid;place-items:center}
+.ed-world-word{
+  position:absolute;display:block;text-align:center;white-space:nowrap;
+  font:900 clamp(76px,19vw,280px)/.9 Manrope,sans-serif;
+  letter-spacing:-.105em;will-change:transform,opacity,filter;
+}
+.ed-photo-head{padding-top:clamp(42px,8vw,110px)}
+.ed-photo-head>p{max-width:720px}
+@media(max-width:760px){
+  .ed-world-sequence,.ed-world-stage{height:100svh;min-height:540px}
+  .ed-world-word{font-size:clamp(66px,19vw,150px);letter-spacing:-.09em}
+  .ed-world-kicker,.ed-world-index{font-size:9px;left:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ed-world-sequence{height:auto;min-height:0}
+  .ed-world-stage{height:auto;min-height:0;padding:70px 18px;display:grid;gap:18px}
+  .ed-world-words{height:auto;display:flex;flex-direction:column;gap:4px}
+  .ed-world-word{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;font-size:clamp(48px,13vw,100px)}
+  .ed-world-kicker,.ed-world-index{position:relative;inset:auto}
+}
