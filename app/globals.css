@@ -3019,3 +3019,46 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @media(prefers-reduced-motion:reduce){
   .ed-photo .ed-photo-grid button{opacity:1!important;visibility:visible!important;transform:none!important}
 }
+
+
+/* Pinned photo deck: each frame rises from below and holds its place. */
+.ed-photo .ed-photo-grid{
+  display:block;
+  position:relative;
+  height:clamp(440px,72vh,820px);
+  min-height:440px;
+  overflow:visible;
+  isolation:isolate;
+}
+.ed-photo .ed-photo-grid button{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  overflow:hidden;
+  box-shadow:0 18px 55px #17161520;
+  transform:translateY(115%);
+}
+.ed-photo .ed-photo-grid button img{
+  display:block;
+  width:100%;
+  height:calc(100% - 42px);
+  object-fit:cover;
+}
+.ed-photo .ed-photo-grid button>span{
+  flex:0 0 42px;
+  padding:14px 18px;
+}
+@media(max-width:760px){
+  .ed-photo .ed-photo-grid{height:64svh;min-height:400px}
+  .ed-photo .ed-photo-grid button img{height:calc(100% - 40px)}
+  .ed-photo .ed-photo-grid button>span{flex-basis:40px;padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ed-photo .ed-photo-grid{display:grid;height:auto;min-height:0;gap:12px}
+  .ed-photo .ed-photo-grid button{position:relative;inset:auto;width:100%;height:auto;min-height:280px;transform:none;opacity:1;visibility:visible}
+  .ed-photo .ed-photo-grid button img{height:320px}
+}
