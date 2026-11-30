@@ -2953,3 +2953,24 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-world-word{position:relative;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;font-size:clamp(48px,13vw,100px)}
   .ed-world-kicker,.ed-world-index{position:relative;inset:auto}
 }
+
+
+/* World brief follows all three pinned career cards and types as one sentence. */
+.ed-world-sequence{position:relative;height:100vh;min-height:580px}
+.ed-world-stage{position:relative;height:100vh;min-height:580px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ed-world-typed{
+  width:min(92vw,1400px);margin:0 auto;
+  font:900 clamp(54px,12.4vw,180px)/.96 Manrope,sans-serif;
+  letter-spacing:-.085em;text-align:left;
+}
+.ed-world-typed-line{display:inline}
+.ed-world-char{display:inline-block;white-space:pre;will-change:transform,opacity}
+@media(max-width:760px){
+  .ed-world-sequence,.ed-world-stage{height:100svh;min-height:520px}
+  .ed-world-typed{width:calc(100% - 40px);font-size:clamp(44px,11.8vw,88px);line-height:1.03;letter-spacing:-.075em}
+}
+@media(prefers-reduced-motion:reduce){
+  .ed-world-sequence{height:auto;min-height:0}
+  .ed-world-stage{height:auto;min-height:0;padding:80px 20px}
+  .ed-world-char{opacity:1!important;visibility:visible!important;transform:none!important}
+}
