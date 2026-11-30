@@ -18,3 +18,6 @@ html.motion-off *,html.motion-off *::before,html.motion-off *::after{scroll-beha
 .hero h1 .hero-name{display:block;font:700 clamp(78px,10vw,148px)/.78 var(--ed-display);letter-spacing:-.115em;color:var(--ed-ink);white-space:nowrap}
 .nav a:nth-of-type(2),.nav a:nth-of-type(3),.nav a:nth-of-type(5),.nav a:nth-of-type(6),.nav a:nth-of-type(7){display:none}
 @media(max-width:767px){.hero h1 .hero-hello{font-size:11px;margin-bottom:15px}.hero h1 .hero-name{font-size:clamp(72px,19vw,112px)}}
+
+@media(min-width:1024px){#work.section{height:100svh;min-height:700px;padding-block:96px 56px}#work>.wrap{display:flex;flex-direction:column;justify-content:center}#work .project-card{min-height:320px;max-height:400px}}
+@media(min-width:1024px) and (max-height:760px){#work.section{min-height:650px;padding-block:72px 32px}#work .project-card{min-height:300px}}
