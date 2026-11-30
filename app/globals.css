@@ -3016,9 +3016,7 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-photo .ed-world-stage{padding:28px 0}
   .ed-photo .ed-photo-head{padding:20px 0 24px}
 }
-@media(prefers-reduced-motion:reduce){
-  .ed-photo 
-}
+
 
 
 /* Three fixed photo slots, revealed sequentially from below. */
