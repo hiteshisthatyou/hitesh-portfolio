@@ -2080,3 +2080,139 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 }
 .motion-off .game-world:before,.motion-off .game-grid-bg,.motion-off .game-hero:before,.motion-off .game-hero-copy,.motion-off .game-hero h1,.motion-off .game-hero-art,.motion-off .game-art-orbit,.motion-off .game-art-core,.motion-off .game-art-core:before,.motion-off .game-art-core:after,.motion-off .game-art-node,.motion-off .game-crosshair,.motion-off .game-coordinate,.motion-off .game-art-caption,.motion-off .game-section-head h2,.motion-off .game-achievement:after,.motion-off .simulator-board:after,.motion-off .game-contact:before,.motion-off .game-contact:after,.motion-off .contact-radar{animation:none!important}
 @media(prefers-reduced-motion:reduce){.game-world:before,.game-grid-bg,.game-hero:before,.game-hero-copy,.game-hero h1,.game-hero-art,.game-art-orbit,.game-art-core,.game-art-core:before,.game-art-core:after,.game-art-node,.game-crosshair,.game-coordinate,.game-art-caption,.game-section-head h2,.game-achievement:after,.simulator-board:after,.game-contact:before,.game-contact:after,.contact-radar{animation:none!important}}
+
+
+/* SCROLL-DRIVEN ROTATION / objects and display typography follow the page */
+@supports (animation-timeline: view()) {
+  /* Each visual completes a full turn during its own passage through the viewport. */
+  .game-hero-art .game-art-orbit.orbit-one {
+    animation: scroll-orbit-one 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-hero-art .game-art-orbit.orbit-two {
+    animation: scroll-orbit-two 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-hero-art .game-art-orbit.orbit-three {
+    animation: scroll-orbit-three 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-art-core {
+    animation: scroll-core-turn 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-art-node {
+    animation: scroll-node-turn 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-crosshair,.heading-orbit,.orbit-diamond,.orbit-ring {
+    animation: scroll-object-spin 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  /* Headline accents rotate in 3D, while the main line shifts through depth. */
+  .game-section-head h2 em,.game-contact h2 em {
+    display: inline-block;
+    transform-style: preserve-3d;
+    backface-visibility: visible;
+    animation: scroll-type-turn 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-hero h1 em {
+    display: inline-block;
+    animation: scroll-hero-type 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-stat-card strong,.mission-glyph,.career-level>b,.loadout-card h3 {
+    display: inline-block;
+    transform-style: preserve-3d;
+    animation: scroll-object-spin 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+  .game-mission-card:nth-child(odd) .mission-glyph,
+  .game-career-card:nth-child(odd) .career-level>b {
+    animation-name: scroll-object-spin-reverse;
+  }
+  .game-section-head {
+    transform-style: preserve-3d;
+  }
+  .game-section-head:after {
+    content: "✳";
+    position: absolute;
+    right: 1%;
+    top: 4%;
+    color: #c9ff4838;
+    font: 300 clamp(60px,10vw,150px)/1 Syne;
+    pointer-events: none;
+    transform-origin: center;
+    animation: scroll-object-spin 1s linear both;
+    animation-timeline: view(block);
+    animation-range: entry 0% exit 100%;
+  }
+}
+@keyframes scroll-orbit-one {
+  from { transform: rotate(-24deg) rotateY(0deg) scale(.88); }
+  to { transform: rotate(336deg) rotateY(360deg) scale(1.08); }
+}
+@keyframes scroll-orbit-two {
+  from { transform: rotateX(65deg) rotateZ(-180deg) scale(1.08); }
+  to { transform: rotateX(425deg) rotateZ(180deg) scale(.9); }
+}
+@keyframes scroll-orbit-three {
+  from { transform: rotate(-150deg) rotateY(-40deg); }
+  to { transform: rotate(210deg) rotateY(320deg); }
+}
+@keyframes scroll-core-turn {
+  from { transform: translateY(24px) rotateY(-180deg) rotateX(-25deg) scale(.82); }
+  to { transform: translateY(-24px) rotateY(180deg) rotateX(25deg) scale(1.08); }
+}
+@keyframes scroll-node-turn {
+  from { transform: translateY(22px) rotateY(-180deg) rotateZ(-12deg); }
+  to { transform: translateY(-22px) rotateY(180deg) rotateZ(12deg); }
+}
+@keyframes scroll-object-spin {
+  from { transform: perspective(700px) rotateY(-180deg) rotateZ(-18deg) translateY(22px); }
+  to { transform: perspective(700px) rotateY(180deg) rotateZ(18deg) translateY(-22px); }
+}
+@keyframes scroll-object-spin-reverse {
+  from { transform: perspective(700px) rotateY(180deg) rotateZ(18deg) translateY(22px); }
+  to { transform: perspective(700px) rotateY(-180deg) rotateZ(-18deg) translateY(-22px); }
+}
+@keyframes scroll-type-turn {
+  0% { transform: perspective(1000px) rotateX(75deg) rotateY(-180deg) translateY(38px); filter: blur(5px); }
+  45% { filter: blur(0); }
+  100% { transform: perspective(1000px) rotateX(0deg) rotateY(180deg) translateY(-12px); filter: blur(0); }
+}
+@keyframes scroll-hero-type {
+  from { transform: perspective(1200px) rotateY(-18deg) translateX(-5vw) scale(.86); }
+  to { transform: perspective(1200px) rotateY(342deg) translateX(0) scale(1); }
+}
+@media(max-width:820px) {
+  @supports (animation-timeline: view()) {
+    .game-section-head:after {font-size:70px;opacity:.55}
+    .game-section-head h2 em,.game-contact h2 em {animation-duration:1s}
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .game-hero-art .game-art-orbit,.game-art-core,.game-art-node,.game-crosshair,
+  .heading-orbit,.orbit-diamond,.orbit-ring,.game-section-head h2 em,
+  .game-contact h2 em,.game-hero h1 em,.game-stat-card strong,.mission-glyph,
+  .career-level>b,.loadout-card h3,.game-section-head:after {
+    animation:none!important;
+  }
+}
+.motion-off .game-hero-art .game-art-orbit,.motion-off .game-art-core,.motion-off .game-art-node,
+.motion-off .game-crosshair,.motion-off .heading-orbit,.motion-off .orbit-diamond,
+.motion-off .orbit-ring,.motion-off .game-section-head h2 em,.motion-off .game-contact h2 em,
+.motion-off .game-hero h1 em,.motion-off .game-stat-card strong,.motion-off .mission-glyph,
+.motion-off .career-level>b,.motion-off .loadout-card h3,.motion-off .game-section-head:after {
+  animation:none!important;
+}
