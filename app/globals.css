@@ -1955,3 +1955,128 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @media(max-width:820px){.game-hud{height:70px}.game-menu{display:block}.game-nav{display:none;position:absolute;top:69px;left:0;right:0;padding:18px 22px;background:#0b1018;border-bottom:1px solid #344052;grid-template-columns:repeat(3,1fr);gap:18px}.game-nav-open{display:grid}.game-nav a{font-size:10px}.game-status{font-size:8px}.game-hero{min-height:auto;grid-template-columns:1fr;padding-top:50px;padding-bottom:90px}.game-hero-art{width:min(100%,600px);justify-self:center;margin-top:10px}.game-hero h1{font-size:clamp(65px,12vw,100px)}.game-hero-foot{margin-top:45px}.game-hero-bottom{bottom:20px}.game-section-head{grid-template-columns:1fr;gap:20px}.game-stat-grid{grid-template-columns:repeat(2,1fr)}.game-career-card{grid-template-columns:80px 1fr}.career-reward{grid-column:2;border-left:0;border-top:1px solid #354153;padding:18px 0 0}.game-simulator{grid-template-columns:1fr}.simulator-select{border-right:0;border-bottom:1px solid #303b4b}.simulator-select button{display:inline-grid;width:49%;vertical-align:top}.game-loadout-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){.game-logo{font-size:23px}.game-logo small{font-size:7px}.game-status{max-width:125px;line-height:1.5}.game-hero{padding-left:20px;padding-right:20px}.game-level{margin-top:35px}.game-hero h1{font-size:clamp(55px,15vw,78px)}.game-role{font-size:8px}.game-hero-foot{font-size:7px}.game-hero-bottom{left:20px;right:20px;font-size:7px}.game-hero-bottom i{width:38px}.game-coordinate{font-size:8px}.game-art-node{font-size:8px}.game-art-node small{font-size:6px}.game-art-core span{font-size:58px}.game-art-core small{font-size:6px}.game-section{padding:78px 20px}.game-section h2{font-size:clamp(42px,12vw,62px)}.game-stat-card{min-height:165px;padding:16px}.game-stat-card strong{font-size:36px}.game-stat-card>b{font-size:11px}.game-stat-card>small{font-size:9px}.game-achievement{gap:10px;padding:17px}.game-achievement>b{font-size:11px}.game-achievement>small{margin-left:0}.game-mission-grid{grid-template-columns:1fr}.game-mission-card{padding:21px}.game-career-track{margin-left:9px}.game-career-card{grid-template-columns:1fr;padding:21px;gap:16px}.career-level{flex-direction:row;align-items:center}.career-level>b{font-size:34px}.career-reward{grid-column:1}.simulator-select button{width:100%}.simulator-board{padding:22px}.simulator-board-top{font-size:7px}.simulator-stages button{min-width:calc(50% - 8px)}.game-loadout-grid{grid-template-columns:1fr}.loadout-card h3{min-height:0}.game-education{grid-template-columns:1fr}.game-photo-grid{grid-template-columns:1fr}.game-photo-grid img{aspect-ratio:1.2}.game-contact h2{font-size:clamp(50px,14vw,76px)}.game-contact-actions{flex-direction:column;max-width:330px;margin:0 auto}.game-contact-actions .game-button{width:100%}.game-contact-meta{flex-direction:column;gap:12px}.game-footer{flex-direction:column;align-items:flex-start}.game-lightbox{padding:15px}}
 @media(prefers-reduced-motion:reduce){.game-world *, .game-world *:before,.game-world *:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
+
+/* CINEMATIC PASS / 03 — depth, camera movement, and kinetic interfaces */
+.game-world{--cinema-ease:cubic-bezier(.16,1,.3,1);isolation:isolate;perspective:1200px}
+.game-world:before{content:"";position:fixed;z-index:-1;inset:-25%;pointer-events:none;background:radial-gradient(ellipse at 16% 22%,#6b5cff18,transparent 34%),radial-gradient(ellipse at 82% 58%,#b6f36b0d,transparent 32%),radial-gradient(ellipse at 48% 92%,#25c8c015,transparent 35%);filter:blur(28px);animation:cinema-atmosphere 22s ease-in-out infinite alternate}
+.game-noise{opacity:.12;mix-blend-mode:screen}
+.game-grid-bg{opacity:.42;transform-origin:center top;animation:grid-drift 34s linear infinite}
+.game-hud{backdrop-filter:blur(22px) saturate(1.35);background:linear-gradient(180deg,#080d15e8,#080d15a8);box-shadow:0 1px 0 #ffffff0b,0 12px 45px #0002}
+.game-logo{transition:letter-spacing .4s var(--cinema-ease),transform .4s var(--cinema-ease)}
+.game-logo:hover{letter-spacing:.08em;transform:translateY(-2px)}
+.game-nav a{position:relative;overflow:hidden;transition:color .3s,transform .3s}
+.game-nav a:after{content:"";position:absolute;left:0;right:100%;bottom:-8px;height:2px;background:var(--acid);transition:right .45s var(--cinema-ease)}
+.game-nav a:hover{transform:translateY(-3px);color:var(--acid)}
+.game-nav a:hover:after{right:0}
+.game-hero{isolation:isolate;overflow:hidden}
+.game-hero:before{content:"";position:absolute;z-index:-1;width:min(76vw,1000px);aspect-ratio:1;border:1px solid #9b83ff18;border-radius:50%;right:-24%;top:-20%;box-shadow:0 0 0 55px #9b83ff08,0 0 0 110px #9b83ff05,0 0 0 190px #9b83ff03;animation:hero-monolith 32s linear infinite}
+.game-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:36%;background:linear-gradient(transparent,#080c12);pointer-events:none}
+.game-hero-copy{animation:hero-camera-in 1.35s var(--cinema-ease) both}
+.game-eyebrow,.game-level,.game-role,.game-intro,.game-hero-actions,.game-hero-foot{animation:hero-copy-rise 1s var(--cinema-ease) both}
+.game-eyebrow{animation-delay:.12s}.game-level{animation-delay:.2s}.game-hero h1{animation:hero-title-impact 1.4s var(--cinema-ease) .25s both;text-shadow:0 12px 80px #0009}
+.game-role{animation-delay:.38s}.game-intro{animation-delay:.46s}.game-hero-actions{animation-delay:.54s}.game-hero-foot{animation-delay:.65s}
+.game-hero h1 em{display:inline-block;background:linear-gradient(100deg,#f3f5f8 5%,#9b83ff 38%,#c9ff48 72%,#f3f5f8 95%);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:metal-sheen 8s linear 1.5s infinite}
+.game-hero-art{transform-style:preserve-3d;animation:hero-art-arrive 1.6s var(--cinema-ease) .15s both}
+.game-art-scan{box-shadow:0 0 80px #9b83ff12,inset 0 0 70px #9b83ff08}
+.game-art-orbit{box-shadow:0 0 35px #9b83ff0c,inset 0 0 24px #9b83ff08}
+.orbit-one{animation:orbit-depth-one 24s linear infinite}
+.orbit-two{animation:orbit-depth-two 32s linear infinite}
+.orbit-three{animation:orbit-depth-three 40s linear infinite}
+.game-art-core{transform-style:preserve-3d;box-shadow:0 0 0 1px #c9ff4833,0 0 0 22px #c9ff4808,0 0 110px #9b83ff55,inset 0 0 45px #a4b3ca25;animation:core-cinematic 6s ease-in-out infinite}
+.game-art-core:before,.game-art-core:after{content:"";position:absolute;inset:-18%;border:1px solid #c9ff483b;border-radius:50%;transform:rotateX(70deg);animation:core-ripple 4.5s ease-out infinite}
+.game-art-core:after{animation-delay:2.25s}
+.game-art-node{animation:node-hover 5s ease-in-out infinite}
+.node-product{animation-delay:-1.1s}.node-ops{animation-delay:-2.3s}.node-outcome{animation-delay:-3.4s}
+.game-crosshair{animation:crosshair-spin 18s linear infinite}
+.game-coordinate{animation:coordinate-flicker 6s steps(2,end) infinite}
+.game-art-caption{animation:caption-glow 3s ease-in-out infinite}
+.game-button{position:relative;isolation:isolate;overflow:hidden;transition:transform .5s var(--cinema-ease),box-shadow .5s,border-color .4s}
+.game-button:before{content:"";position:absolute;z-index:-1;inset:-1px;background:linear-gradient(110deg,transparent 20%,#ffffff55 48%,transparent 70%);transform:translateX(-130%);transition:transform .8s var(--cinema-ease)}
+.game-button:hover:before{transform:translateX(130%)}
+.game-button:hover{transform:translateY(-5px) scale(1.025);box-shadow:0 18px 55px #0008,0 0 30px #c9ff4818}
+.game-section{transform-style:preserve-3d}
+.game-section-head h2{animation:heading-weight 7s ease-in-out infinite alternate}
+.game-index{display:inline-flex;align-items:center;gap:10px}
+.game-index:before{content:"";width:24px;height:1px;background:var(--acid);box-shadow:0 0 12px var(--acid);animation:index-beam 2.8s ease-in-out infinite}
+.game-stat-card{transform-style:preserve-3d;perspective:900px}
+.game-stat-card strong{transition:transform .55s var(--cinema-ease),text-shadow .55s}
+.game-stat-card:hover strong{transform:translate3d(0,-5px,22px) scale(1.06);text-shadow:0 0 34px #c9ff4855}
+.game-stat-card:after{content:"";position:absolute;inset:-80% -30%;background:linear-gradient(110deg,transparent 43%,#ffffff0c 50%,transparent 57%);transform:translateX(-70%) rotate(12deg);transition:transform 1s var(--cinema-ease);pointer-events:none}
+.game-stat-card:hover:after{transform:translateX(70%) rotate(12deg)}
+.game-achievement{position:relative;overflow:hidden}
+.game-achievement:after{content:"";position:absolute;top:-100%;bottom:-100%;left:-35%;width:25%;background:linear-gradient(90deg,transparent,#ffffff12,transparent);transform:rotate(18deg);animation:achievement-sweep 6s ease-in-out infinite}
+.game-mission-card{transform-style:preserve-3d;perspective:1000px}
+.game-mission-card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--pointer-x,50%) var(--pointer-y,50%),#9b83ff20,transparent 42%);opacity:0;transition:opacity .45s;pointer-events:none}
+.game-mission-card:hover:before{opacity:1}
+.game-mission-card:hover{transform:translateY(-10px) rotateX(1.5deg) rotateY(-1deg);box-shadow:0 28px 80px #0008,0 0 0 1px #9b83ff22}
+.mission-glyph{display:inline-block;transition:transform .7s var(--cinema-ease),text-shadow .7s}
+.game-mission-card:hover .mission-glyph{transform:translate3d(8px,-5px,35px) rotate(-12deg) scale(1.12);text-shadow:0 0 45px #9b83ff99}
+.game-career-card{transform-style:preserve-3d}
+.game-career-card:hover{transform:translate3d(8px,-3px,0) perspective(900px) rotateY(-1deg);box-shadow:0 18px 50px #0004}
+.game-career-card:after{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(transparent,var(--acid),transparent);transform:scaleY(0);transform-origin:top;transition:transform .6s var(--cinema-ease)}
+.game-career-card:hover:after{transform:scaleY(1)}
+.simulator-board{position:relative;overflow:hidden}
+.simulator-board:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#9b83ff09 50%,transparent 75%);transform:translateX(-100%);animation:simulator-scan 9s ease-in-out infinite}
+.simulator-stages button:hover{transform:translateY(-6px) scale(1.025);border-color:#9b83ff;box-shadow:0 10px 28px #0005}
+.loadout-card{position:relative;overflow:hidden;transform-style:preserve-3d}
+.loadout-card:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:var(--acid);transition:right .55s var(--cinema-ease)}
+.loadout-card:hover:after{right:0}
+.loadout-card:hover h3{transform:translateZ(18px);color:var(--acid)}
+.loadout-card h3{transition:transform .45s var(--cinema-ease),color .45s}
+.game-photo-grid button{transform:translateZ(0);transition:transform .65s var(--cinema-ease),box-shadow .65s}
+.game-photo-grid button:hover{transform:translateY(-8px) rotate(-.5deg);box-shadow:0 24px 65px #0008}
+.game-photo-grid button:nth-child(3n+2):hover{transform:translateY(-8px) rotate(.5deg)}
+.game-photo-grid img{transform:scale(1.015);transition:transform 1.2s var(--cinema-ease),filter 1s}
+.game-photo-grid button:hover img{transform:scale(1.14);filter:saturate(1.15) contrast(1.05)}
+.game-contact{isolation:isolate}
+.game-contact:before{content:"";position:absolute;z-index:-1;width:min(90vw,900px);aspect-ratio:1;left:50%;top:52%;transform:translate(-50%,-50%);border:1px solid #9b83ff25;border-radius:50%;box-shadow:0 0 0 35px #9b83ff08,0 0 0 80px #9b83ff06,0 0 0 150px #9b83ff04;animation:contact-planet 30s linear infinite}
+.game-contact:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent,#9b83ff08,transparent);transform:translateX(-100%);animation:contact-light 12s ease-in-out infinite}
+.contact-radar{animation:radar-breathe 5s ease-in-out infinite}
+.game-footer>a{transition:transform .4s var(--cinema-ease),color .4s}
+.game-footer>a:hover{transform:translateY(-4px);color:var(--acid)}
+@keyframes cinema-atmosphere{0%{transform:translate3d(-2%,1%,0) rotate(0) scale(.96)}100%{transform:translate3d(2%,-2%,0) rotate(8deg) scale(1.06)}}
+@keyframes grid-drift{0%{background-position:0 0}100%{background-position:0 480px}}
+@keyframes hero-monolith{to{transform:rotate(360deg)}}
+@keyframes hero-camera-in{from{opacity:0;transform:translate3d(-35px,18px,-80px) rotateY(4deg);filter:blur(12px)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0);filter:blur(0)}}
+@keyframes hero-copy-rise{from{opacity:0;transform:translate3d(0,30px,0);filter:blur(7px)}to{opacity:1;transform:translate3d(0,0,0);filter:blur(0)}}
+@keyframes hero-title-impact{0%{opacity:0;transform:translate3d(0,55px,-100px) scale(.92);filter:blur(16px)}65%{opacity:1;transform:translate3d(0,-4px,0) scale(1.01);filter:blur(0)}100%{transform:none}}
+@keyframes hero-art-arrive{from{opacity:0;transform:translate3d(70px,0,-120px) rotateY(-18deg) scale(.82);filter:blur(12px)}to{opacity:1;transform:translate3d(0,0,0) rotateY(0) scale(1);filter:blur(0)}}
+@keyframes metal-sheen{to{background-position:220% center}}
+@keyframes orbit-depth-one{to{transform:rotate(326deg) rotateY(360deg) translateZ(12px)}}
+@keyframes orbit-depth-two{to{transform:rotateX(65deg) rotateZ(372deg) translateZ(-15px)}}
+@keyframes orbit-depth-three{to{transform:rotate(404deg) translateZ(24px)}}
+@keyframes core-cinematic{0%,100%{transform:translateY(0) rotateY(-12deg) rotateX(4deg) scale(1)}50%{transform:translateY(-18px) rotateY(12deg) rotateX(-4deg) scale(1.035)}}
+@keyframes core-ripple{0%{transform:rotateX(70deg) scale(.75);opacity:.7}100%{transform:rotateX(70deg) scale(1.55);opacity:0}}
+@keyframes node-hover{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes crosshair-spin{to{rotate:360deg}}
+@keyframes coordinate-flicker{0%,92%,100%{opacity:.65}94%{opacity:1;text-shadow:0 0 15px var(--acid)}}
+@keyframes caption-glow{50%{text-shadow:0 0 22px #c9ff4880}}
+@keyframes index-beam{50%{width:42px;opacity:.55}}
+@keyframes achievement-sweep{0%,55%{left:-35%}85%,100%{left:125%}}
+@keyframes simulator-scan{0%,55%{transform:translateX(-100%)}85%,100%{transform:translateX(100%)}}
+@keyframes contact-planet{to{rotate:360deg}}
+@keyframes contact-light{0%,65%{transform:translateX(-100%)}90%,100%{transform:translateX(100%)}}
+@keyframes radar-breathe{50%{transform:scale(1.06)}}
+@supports(animation-timeline:view()){
+ .game-section-head,.game-stat-card,.game-mission-card,.game-career-card,.game-simulator,.loadout-card,.game-photo-grid button{animation:cinema-reveal linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+ @keyframes cinema-reveal{from{opacity:.2;transform:translateY(70px) scale(.96);filter:blur(5px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+}
+@media(max-width:820px){
+ .game-hero:before{width:120vw;right:-55%;top:0;opacity:.6}
+ .game-art-orbit{opacity:.8}
+ .game-hero-art{animation-duration:1.1s}
+ .game-section-head h2{animation-duration:12s}
+ .game-mission-card:hover,.game-career-card:hover{transform:translateY(-4px)}
+}
+@media(max-width:560px){
+ .game-world:before{position:absolute;inset:0;filter:blur(40px);opacity:.55}
+ .game-hero:before{right:-85%;top:8%;width:150vw}
+ .game-hero-art{overflow:hidden}
+ .game-art-orbit{opacity:.65}
+ .game-art-node{animation-duration:7s}
+ .game-section-head h2{animation:none}
+ .game-stat-card:hover,.game-mission-card:hover,.game-career-card:hover,.loadout-card:hover,.game-photo-grid button:hover{transform:translateY(-3px)}
+}
+.motion-off .game-world:before,.motion-off .game-grid-bg,.motion-off .game-hero:before,.motion-off .game-hero-copy,.motion-off .game-hero h1,.motion-off .game-hero-art,.motion-off .game-art-orbit,.motion-off .game-art-core,.motion-off .game-art-core:before,.motion-off .game-art-core:after,.motion-off .game-art-node,.motion-off .game-crosshair,.motion-off .game-coordinate,.motion-off .game-art-caption,.motion-off .game-section-head h2,.motion-off .game-achievement:after,.motion-off .simulator-board:after,.motion-off .game-contact:before,.motion-off .game-contact:after,.motion-off .contact-radar{animation:none!important}
+@media(prefers-reduced-motion:reduce){.game-world:before,.game-grid-bg,.game-hero:before,.game-hero-copy,.game-hero h1,.game-hero-art,.game-art-orbit,.game-art-core,.game-art-core:before,.game-art-core:after,.game-art-node,.game-crosshair,.game-coordinate,.game-art-caption,.game-section-head h2,.game-achievement:after,.simulator-board:after,.game-contact:before,.game-contact:after,.contact-radar{animation:none!important}}
