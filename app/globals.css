@@ -2219,7 +2219,7 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 
 
 /* EDITORIAL PORTFOLIO / reference-led art direction */
-.editorial-world{--ed-paper:#eee9e4;--ed-ink:#171615;--ed-taupe:#c9bcb5;--ed-yellow:#e8c22d;background:var(--ed-paper);color:var(--ed-ink);font-family:'DM Sans',sans-serif;overflow:hidden;position:relative}
+.editorial-world{--ed-paper:#eee9e4;--ed-ink:#171615;--ed-taupe:#c9bcb5;--ed-yellow:#e8c22d;background:var(--ed-paper);color:var(--ed-ink);font-family:'DM Sans',sans-serif;overflow:clip;position:relative}
 .editorial-world:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.17;z-index:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.23'/%3E%3C/svg%3E");mix-blend-mode:multiply}
 .editorial-world>*{position:relative;z-index:1}.ed-nav{height:76px;padding:0 4.2vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #17161522;position:sticky;top:0;background:#eee9e4e8;backdrop-filter:blur(14px);z-index:30}
 .ed-mark{font:800 25px/1 Manrope;letter-spacing:-.09em}.ed-mark span{font:500 10px Manrope;vertical-align:top;margin-left:3px}.ed-links{display:flex;gap:clamp(18px,3vw,48px)}.ed-links a,.ed-nav-right span,.ed-hero-meta,.ed-kicker,.ed-hero-foot,.ed-section-label,.ed-project-top,.ed-project>button,.ed-career-main>small,.ed-career-main>button,.ed-footer,.ed-photo-grid button>span{font:9px 'DM Mono',monospace;letter-spacing:.08em}.ed-links a{display:flex;gap:8px;align-items:center}.ed-links small{color:#9a8f89}.ed-nav-right{display:flex;gap:18px;align-items:center}.ed-nav-right span{font-size:8px}.ed-nav-right button{display:none;background:none;border:0}
@@ -2269,7 +2269,7 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @supports (animation-timeline:view()) {
  .ed-hero-copy .ed-kicker,.ed-hero-copy h1,.ed-intro,.ed-hero-links,.ed-hero-art,.ed-manifesto-grid>*,
  .ed-stats article,.ed-work-heading,.ed-filters,.ed-career-list article,.ed-journey-title>*,
- .ed-photo-head>* ,.ed-photo-grid button,.ed-contact h2,.ed-contact-bottom>div,.ed-footer>*{
+ .ed-photo-head>* ,.ed-contact h2,.ed-contact-bottom>div,.ed-footer>*{
    animation:ed-scroll-reveal linear both;
    animation-timeline:view(block);
    animation-range:entry 0% cover 38%;
@@ -3065,4 +3065,24 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
     gap:12px;
   }
   .ed-photo .ed-photo-grid button img{height:clamp(240px,58vw,360px)}
+}
+
+
+/* iPad-safe photo scroll sequence: do not let CSS view-timeline override GSAP transforms. */
+.editorial-world{overflow:clip}
+.ed-photo{padding-bottom:270vh!important}
+.ed-photo .ed-photo-grid{
+  position:sticky;
+  top:18vh;
+  align-self:start;
+}
+.ed-photo .ed-photo-grid button{
+  animation:none!important;
+  opacity:1!important;
+  filter:none!important;
+  transition:none;
+  transform:translateY(0);
+}
+@media(max-width:760px){
+  .ed-photo{padding-bottom:220vh!important}
 }
