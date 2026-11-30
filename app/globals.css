@@ -2672,7 +2672,8 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   overflow:hidden;will-change:transform;box-shadow:0 22px 70px #0005;
 }
 .ed-horizontal-work .ed-horizontal-card:nth-child(even){background:#eee9e4}
-.ed-horizontal-work .ed-horizontal-card:first-child{z-index:1}
+/* Card stacking order is controlled by GSAP so each incoming card sits above the previous one. */
+.ed-horizontal-work .ed-horizontal-card:first-child{z-index:auto}
 .ed-horizontal-work .ed-work-progress{position:relative;z-index:10}
 @media(min-width:761px) and (max-width:1100px){
   .ed-horizontal-work .ed-work-track{width:92vw;height:62vh;min-height:430px}
