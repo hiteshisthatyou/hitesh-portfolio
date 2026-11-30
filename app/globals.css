@@ -1619,3 +1619,40 @@ html{scroll-padding-top:clamp(82px,10vh,112px)}
   }
   .career-card.in-view:after{transform:scaleX(1)}
 }
+
+
+/* Scroll-led exploded system experience */
+.exploded-section{position:relative;isolation:isolate;overflow:clip}
+.exploded-stage{
+  display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(260px,.65fr);
+  align-items:center;
+  gap:clamp(24px,5vw,76px);
+  min-height:min(680px,72vh);
+  margin-top:34px;
+  padding:clamp(20px,4vw,48px);
+  border:1px solid rgba(34,38,31,.12);
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,255,252,.94),rgba(239,240,233,.76));
+  box-shadow:0 24px 80px rgba(31,38,29,.055);
+}
+.exploded-canvas{height:clamp(420px,58vh,650px);min-width:0;position:relative}
+.exploded-canvas canvas{display:block;width:100%!important;height:100%!important}
+.exploded-copy{position:relative;min-height:340px;display:flex;flex-direction:column;justify-content:center}
+.exploded-copy-step,.exploded-final{position:absolute;inset:50% 0 auto;transform:translateY(-50%);opacity:0;visibility:hidden;max-width:390px}
+.exploded-copy-step:first-child{opacity:1;visibility:visible}
+.exploded-copy-step>span,.exploded-final>span{display:block;font:600 10px/1.4 'DM Sans',sans-serif;letter-spacing:.18em;color:#27845f;margin-bottom:14px}
+.exploded-copy-step h3,.exploded-final h3{font:400 clamp(25px,3vw,40px)/1.06 Georgia,serif;letter-spacing:-.045em;color:#171815;margin:0 0 12px}
+.exploded-copy-step p,.exploded-final p{font:400 14px/1.7 'DM Sans',sans-serif;color:#666a61;margin:0}
+.exploded-final{opacity:0;visibility:hidden}
+@media(max-width:899px){
+ .exploded-stage{grid-template-columns:1fr;gap:8px;padding:14px 16px 24px;min-height:0}
+ .exploded-canvas{height:340px;order:0}
+ .exploded-copy{min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px 14px;order:1}
+ .exploded-copy-step,.exploded-final{position:relative;inset:auto;transform:none!important;opacity:1!important;visibility:visible!important;padding:4px 0}
+ .exploded-copy-step h3,.exploded-final h3{font-size:21px}
+ .exploded-copy-step p,.exploded-final p{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ .exploded-copy-step,.exploded-final{opacity:1!important;visibility:visible!important;transform:none!important}
+}
