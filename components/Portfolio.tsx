@@ -1,5 +1,5 @@
 'use client';
-import {Component,useEffect,useMemo,useState,type ReactNode} from 'react';
+import {Component,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
