@@ -1,2 +1,11 @@
 import Portfolio from '@/components/Portfolio';
-export default function Page(){ return <Portfolio chapter="home"/>; }
+import PortfolioMotion from '@/components/PortfolioMotion';
+
+export default function Page() {
+  return (
+    <>
+      <Portfolio chapter="home" />
+      <PortfolioMotion />
+    </>
+  );
+}

@@ -1,4 +1,5 @@
 import './globals.css';
+import './editorial.css';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 
