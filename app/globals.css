@@ -3096,3 +3096,17 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 .ed-photo .ed-photo-grid button img{display:block;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover}
 .ed-photo .ed-photo-grid button:hover{transform:none!important;box-shadow:0 12px 28px #17161518}
 @media(max-width:760px){.ed-photo .ed-photo-grid{grid-template-columns:1fr!important;gap:14px!important}.ed-photo .ed-photo-grid button img{height:auto!important;aspect-ratio:4/3}}
+
+/* CONTACT TYPOGRAPHY / NAVIGATION / RETURN TO TOP */
+.ed-contact-bottom>div:first-child>a{font-size:clamp(1.25rem,2.3vw,2.25rem)!important;line-height:1.15!important;letter-spacing:-.045em!important;font-weight:600!important;display:flex;align-items:center;gap:14px;width:max-content;max-width:100%;margin:clamp(18px,2.3vw,30px) 0!important}
+.ed-contact-bottom>div:first-child>a svg{width:clamp(18px,1.5vw,26px);height:auto;flex:none}
+.ed-contact-bottom>div:first-child>p{font-size:clamp(14px,1vw,18px)!important;margin-bottom:26px!important}
+.ed-contact-bottom>div:nth-child(2)>b{font-size:clamp(20px,2vw,30px)!important;line-height:1.2!important;letter-spacing:-.035em!important}
+.ed-contact-bottom>div:nth-child(2)>.ed-credit{font-size:clamp(14px,1vw,18px)!important;line-height:1.5!important;max-width:34ch}
+.ed-utility-link{position:relative}
+.ed-new-badge{display:inline-flex!important;align-items:center;margin-left:8px;padding:4px 7px;border:1px solid rgba(126,190,255,.55);border-radius:999px;color:#8cc8ff!important;font-size:9px!important;letter-spacing:.12em;line-height:1;box-shadow:0 0 8px rgba(75,160,255,.5),0 0 18px rgba(75,160,255,.22);animation:utilityNewGlow 1.8s ease-in-out infinite}
+@keyframes utilityNewGlow{0%,100%{box-shadow:0 0 5px rgba(75,160,255,.35),0 0 12px rgba(75,160,255,.12)}50%{box-shadow:0 0 9px rgba(75,160,255,.8),0 0 22px rgba(75,160,255,.4)}}
+.ed-scroll-top{position:fixed;right:clamp(16px,3vw,42px);bottom:clamp(16px,3vw,34px);z-index:1000;display:flex;align-items:center;gap:8px;padding:12px 15px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(22,21,20,.88);color:#f4eee8;font:inherit;font-size:10px;letter-spacing:.12em;backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s ease,background .2s ease}
+.ed-scroll-top:hover{transform:translateY(-3px);background:#292725}
+.ed-scroll-top svg{width:16px;height:16px;transform:rotate(-45deg)}
+@media(max-width:760px){.ed-contact-bottom{gap:42px!important}.ed-contact-bottom>div:first-child>a{font-size:clamp(1.2rem,6vw,1.8rem)!important}.ed-scroll-top{right:14px;bottom:14px;padding:11px 13px}.ed-new-badge{font-size:8px!important}}
