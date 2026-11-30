@@ -2422,3 +2422,7 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
  .ed-work-progress{padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){.ed-work-track{animation:none!important;transform:none!important}}
+
+/* Framer Motion owns the horizontal transform; disable the older CSS timeline. */
+.ed-horizontal-work .ed-work-track{animation:none!important;will-change:transform}
+@media(max-width:760px){.ed-horizontal-work .ed-work-track{transform:none!important}}
