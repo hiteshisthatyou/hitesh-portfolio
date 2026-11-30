@@ -3086,3 +3086,13 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 @media(max-width:760px){
   .ed-photo{padding-bottom:220vh!important}
 }
+
+
+/* PHOTO GALLERY: static, aligned three-frame row with no scroll choreography. */
+.ed-photo{padding-bottom:clamp(64px,7vw,100px)!important}
+.ed-photo .ed-photo-grid{position:static!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start!important;gap:14px!important;margin-top:0!important;min-height:0!important}
+.ed-photo .ed-photo-grid button{position:static!important;inset:auto!important;transform:none!important;opacity:1!important;filter:none!important;animation:none!important;width:100%!important;height:auto!important;align-self:start!important;transition:box-shadow .25s ease!important;}
+.ed-photo .ed-photo-grid button:nth-child(2),.ed-photo .ed-photo-grid button:nth-child(3){margin-top:0!important;grid-column:auto!important}
+.ed-photo .ed-photo-grid button img{display:block;width:100%;height:auto!important;aspect-ratio:4/3;object-fit:cover}
+.ed-photo .ed-photo-grid button:hover{transform:none!important;box-shadow:0 12px 28px #17161518}
+@media(max-width:760px){.ed-photo .ed-photo-grid{grid-template-columns:1fr!important;gap:14px!important}.ed-photo .ed-photo-grid button img{height:auto!important;aspect-ratio:4/3}}
