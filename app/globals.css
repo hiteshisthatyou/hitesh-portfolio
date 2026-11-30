@@ -2426,3 +2426,15 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 /* Framer Motion owns the horizontal transform; disable the older CSS timeline. */
 .ed-horizontal-work .ed-work-track{animation:none!important;will-change:transform}
 @media(max-width:760px){.ed-horizontal-work .ed-work-track{transform:none!important}}
+
+/* Gallery advances horizontally on wheel/touch while the document stays parked. */
+.ed-horizontal-work{height:100vh!important;min-height:680px;overflow:hidden!important;overscroll-behavior:contain}
+.ed-horizontal-work .ed-work-pin{position:relative!important;top:auto!important;height:100vh;min-height:680px;overflow:hidden}
+.ed-horizontal-work .ed-work-track{animation:none!important;transform:translate3d(0,0,0);transition:transform .08s linear;will-change:transform;touch-action:pan-y}
+.ed-horizontal-work .ed-horizontal-card{width:min(70vw,900px);flex-basis:min(70vw,900px)}
+.ed-horizontal-work .ed-work-progress{position:relative}
+@media(max-width:760px){
+ .ed-horizontal-work{height:auto!important;min-height:0;overflow:visible!important}
+ .ed-horizontal-work .ed-work-pin{height:auto;min-height:0;position:relative!important;overflow:visible}
+ .ed-horizontal-work .ed-work-track{transform:none!important;transition:none;touch-action:auto}
+}
