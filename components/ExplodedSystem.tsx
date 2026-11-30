@@ -1,8 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, type MutableRefObject } from 'react';
 import { Canvas } from '@react-three/fiber';
-import { Float, Html, Line } from '@react-three/drei';
+import { Float } from '@react-three/drei';
 import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -16,7 +16,7 @@ const layers = [
   { id:'outcomes', label:'MEASURABLE OUTCOMES', sub:'Conversion · scale · value', color:'#27845f', y:-1.55, x:1.45, z:0.1 },
 ];
 
-function ExplodedCore({ progress }: { progress: React.MutableRefObject<number> }) {
+function ExplodedCore({ progress }: { progress: MutableRefObject<number> }) {
   const root = useRef<THREE.Group>(null);
   const parts = useRef<(THREE.Group|null)[]>([]);
   const connector = useRef<THREE.Group>(null);
