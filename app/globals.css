@@ -2992,7 +2992,8 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 
 /* Photography rhythm: compact manifesto and sequential frame reveals. */
 .ed-photo{
-  padding:clamp(46px,5.2vw,76px) 7vw clamp(58px,6vw,86px);
+  position:relative;
+  padding:clamp(46px,5.2vw,76px) 7vw calc(270vh + 86px);
 }
 .ed-photo .ed-world-sequence,
 .ed-photo .ed-world-stage{
@@ -3025,7 +3026,8 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   grid-template-columns:1.1fr .9fr 1fr;
   align-items:end;
   gap:12px;
-  position:relative;
+  position:sticky;
+  top:18vh;
   height:auto;
   min-height:0;
   overflow:visible;
