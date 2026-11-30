@@ -3288,3 +3288,88 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
 .lab-score-number small{font-size:8px;color:#b8afa7;letter-spacing:.1em}
 .lab-score-note,.lab-reason-preview{font-size:12px;line-height:1.5;color:#716a64}
 @media(max-width:760px){.lab-tool{grid-template-columns:1fr}.lab-tool-heading{border-right:0;border-bottom:1px solid #d4ccc4;padding:24px}.lab-tool-heading h3{margin:25px 0 12px}.lab-tool-body{padding:20px}.lab-form-grid,.lab-score-controls{grid-template-columns:1fr}.lab-form-grid .wide{grid-column:auto}.lab-decision-result{align-items:flex-start;flex-direction:column}.lab-score-number{text-align:left}.lab-scenario-tabs{flex-direction:column}.lab-scenario-tabs button{text-align:left}}
+
+/* MOBILE FINAL FIX: use readable document flow instead of pinned card stacks */
+@media (max-width:760px){
+  /* Selected work: one complete project card per row, no peeking/overlapping slides */
+  .ed-horizontal-work{
+    height:auto!important;min-height:0!important;overflow:visible!important;
+    padding:0 0 34px!important;
+  }
+  .ed-horizontal-work .ed-work-pin{
+    position:relative!important;inset:auto!important;height:auto!important;
+    min-height:0!important;max-height:none!important;overflow:visible!important;
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;
+    gap:26px!important;padding:38px 0 20px!important;
+  }
+  .ed-horizontal-work .ed-work-heading-horizontal{
+    position:relative!important;inset:auto!important;width:100%!important;
+    min-height:0!important;padding:0 18px!important;overflow:visible!important;
+  }
+  .ed-horizontal-work .ed-work-heading-horizontal .ed-work-kicker{
+    position:static!important;display:block!important;margin:0 0 16px!important;
+    white-space:normal!important;font-size:9px!important;line-height:1.5!important;
+  }
+  .ed-horizontal-work .ed-work-heading-horizontal h2{
+    display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+    gap:.08em!important;margin:0!important;font-size:clamp(35px,9vw,56px)!important;
+    line-height:.94!important;white-space:normal!important;overflow:visible!important;
+  }
+  .ed-horizontal-work .ed-work-track{
+    position:relative!important;inset:auto!important;display:flex!important;
+    flex-direction:column!important;gap:16px!important;width:calc(100% - 24px)!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    margin:0 auto!important;padding:0!important;overflow:visible!important;
+    touch-action:auto!important;
+  }
+  .ed-horizontal-work .ed-horizontal-card{
+    position:relative!important;inset:auto!important;display:grid!important;
+    grid-template-columns:34px minmax(0,1fr)!important;
+    width:100%!important;min-width:0!important;max-width:100%!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    flex:none!important;margin:0!important;opacity:1!important;visibility:visible!important;
+    transform:none!important;filter:none!important;overflow:hidden!important;
+  }
+  .ed-horizontal-work .ed-horizontal-main{min-width:0!important;width:100%!important;padding:22px 14px!important}
+  .ed-horizontal-work .ed-horizontal-copy{min-width:0!important;width:100%!important}
+  .ed-horizontal-work .ed-horizontal-copy h3{font-size:clamp(26px,7vw,38px)!important;line-height:1.04!important;overflow-wrap:anywhere!important}
+  .ed-horizontal-work .ed-horizontal-copy>p{font-size:13px!important;line-height:1.5!important;overflow-wrap:anywhere!important}
+  .ed-horizontal-work .ed-horizontal-side{min-width:0!important}
+  .ed-horizontal-work .ed-work-progress{position:static!important;display:flex!important;justify-content:space-between!important;padding:0 18px!important}
+  /* Career: normal-flow cards with all columns stacked, no clipped side metric */
+  .ed-career-stack{position:relative!important;height:auto!important;min-height:0!important;
+    max-width:100%!important;margin:22px auto 0!important;padding:0 12px 28px!important;overflow:visible!important}
+  .ed-career-stack-stage{position:relative!important;display:flex!important;flex-direction:column!important;
+    gap:16px!important;width:100%!important;height:auto!important;min-height:0!important;
+    max-height:none!important;padding:0!important;overflow:visible!important}
+  .ed-career-stack-card{position:relative!important;inset:auto!important;display:flex!important;
+    flex-direction:column!important;align-items:stretch!important;gap:0!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    max-height:none!important;margin:0!important;padding:22px 18px!important;
+    overflow:visible!important;opacity:1!important;visibility:visible!important;
+    transform:none!important;filter:none!important}
+  .ed-career-stack-card .ed-career-number{position:static!important;display:block!important;
+    width:auto!important;margin:0 0 14px!important;order:0!important}
+  .ed-career-stack-card .ed-career-main{display:block!important;position:static!important;
+    grid-column:auto!important;grid-row:auto!important;width:100%!important;min-width:0!important;
+    max-width:100%!important;order:1!important;overflow:visible!important}
+  .ed-career-stack-card .ed-career-main h3{font-size:clamp(39px,11vw,62px)!important;
+    line-height:.98!important;margin:12px 0 8px!important;overflow-wrap:anywhere!important}
+  .ed-career-stack-card .ed-career-main h4{font-size:14px!important;line-height:1.4!important}
+  .ed-career-stack-card .ed-career-main>p{font-size:14px!important;line-height:1.55!important;
+    max-width:none!important;overflow-wrap:anywhere!important}
+  .ed-career-stack-card .ed-career-notes{display:block!important;position:static!important;
+    width:100%!important;max-width:100%!important;margin:24px 0 0!important;
+    opacity:1!important;visibility:visible!important;transform:none!important}
+  .ed-career-stack-card .ed-career-notes ul{padding-left:16px!important;margin:12px 0 0!important}
+  .ed-career-stack-card .ed-career-notes li{font-size:13px!important;line-height:1.5!important;
+    margin:0 0 12px!important;overflow-wrap:anywhere!important}
+  .ed-career-stack-card .ed-career-proof{position:static!important;display:flex!important;
+    flex-direction:column!important;align-items:flex-start!important;gap:5px!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:24px 0 0!important;padding:16px 0 0!important;
+    border-top:1px solid rgba(23,22,21,.2)!important;order:2!important;
+    overflow-wrap:anywhere!important}
+  .ed-career-stack-card .ed-career-proof strong{font-size:30px!important;line-height:1.1!important}
+  .ed-career-stack-card .ed-career-proof span{font-size:11px!important;line-height:1.4!important}
+}
