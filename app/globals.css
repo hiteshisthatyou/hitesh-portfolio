@@ -2466,3 +2466,16 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
  .ed-horizontal-work .ed-work-progress{padding:0 20px}
 }
 @media(prefers-reduced-motion:reduce){.ed-horizontal-work .ed-work-track{scroll-behavior:auto}}
+
+
+/* Hero artwork: keep the paper stack in the calm, fixed editorial angle.
+   The previous 3D tilt animation pushed the cards too far off the reference. */
+.ed-hero-art{perspective:none}
+.ed-paper-back{
+  transform:translate(-13%,4%) rotate(-6deg)!important;
+  animation:none!important;
+}
+.ed-paper-front{
+  transform:translate(8%,-1%) rotate(2.5deg)!important;
+  animation:none!important;
+}
