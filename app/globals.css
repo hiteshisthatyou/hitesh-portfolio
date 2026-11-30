@@ -2836,9 +2836,14 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   letter-spacing:.08em;
 }
 .ed-career-stack-card .ed-career-main h3{
-  font:900 clamp(54px,10vw,144px)/.9 Manrope,sans-serif;
-  letter-spacing:-.09em;
-  margin:clamp(18px,4vh,40px) 0 8px;
+  display:block;
+  max-width:100%;
+  font:900 clamp(52px,7.8vw,112px)/1.08 Manrope,sans-serif;
+  letter-spacing:-.075em;
+  margin:clamp(18px,4vh,40px) 0 14px;
+  padding-bottom:.04em;
+  overflow:visible;
+  text-wrap:balance;
 }
 .ed-career-stack-card .ed-career-main h4{
   font-size:clamp(15px,2vw,22px);
