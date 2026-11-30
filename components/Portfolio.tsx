@@ -44,7 +44,7 @@ export default function Portfolio({chapter='home'}:{chapter?:string}){const work
 <div className="ed-stats" id="analytics">{profile.metrics.slice(0,6).map((m:any,i:number)=><article key={m.label}><small>0{i+1} / IMPACT</small><strong>{m.value}</strong><b>{m.label}</b><span>{m.note}</span></article>)}</div></div></section>
 <section id="work" ref={workSectionRef} className="ed-work ed-horizontal-work">
 <div className="ed-work-pin">
-  <div className="ed-work-heading ed-work-heading-horizontal"><div><p className="ed-work-kicker">SELECTED PROJECTS / 2020—2026</p><h2>SOME OF MY <span className="ed-work-rule"><span ref={workProgressRef} className="ed-work-rule-fill"/></span><i>WORK.</i></h2></div><p>Operational systems, product workflows and measurable improvements. Scroll to move through the work.</p></div>
+  <div className="ed-work-heading ed-work-heading-horizontal"><div><p className="ed-work-kicker">SELECTED PROJECTS / 2020—2026</p><h2>SOME OF MY <span className="ed-work-rule"><span ref={workProgressRef} className="ed-work-rule-fill"/></span><i>WORK.</i></h2></div></div>
   <div ref={workTrackRef} className="ed-work-track" tabIndex={0} aria-label="Selected projects. Scroll horizontally to explore.">
   {projects.map((p:any,i:number)=>{const letters=['K','R','I','B','P','S','D','+'];const keywords=(p.tools||[]).slice(0,4);const outcome=(p.outcome||[])[0]||'Operational improvement';return <article key={p.id} className={'ed-horizontal-card ed-horizontal-card-'+(i+1)}>
     <div className="ed-horizontal-side"><b>{String(i+1).padStart(3,'0')}</b><span>PROJECT / {p.category.toUpperCase()}</span><a href={'/case-studies/'+p.id}>CASE FILE ↗</a></div>
