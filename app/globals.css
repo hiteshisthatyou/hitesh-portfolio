@@ -2524,3 +2524,107 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-manifesto-content .ed-manifesto-copy{font-size:clamp(25px,7.1vw,38px);line-height:1.2}
   .ed-manifesto-content .ed-text-link{margin-top:30px}
 }
+
+
+/* Cross-device manifesto pin/reveal.
+   Keep the headline pinned above the story until the story scrolls over it.
+   Use vh first for older iOS/iPadOS WebKit, then svh where supported. */
+.ed-manifesto-scroll{
+  display:flow-root;
+  position:relative;
+  isolation:isolate;
+  overflow:visible!important;
+  contain:none!important;
+}
+.ed-manifesto-scroll>.ed-section-label{
+  position:relative!important;
+  top:auto!important;
+  z-index:1;
+}
+.ed-manifesto-scroll .ed-manifesto-title{
+  position:-webkit-sticky;
+  position:sticky;
+  top:0;
+  z-index:4;
+  height:78vh;
+  min-height:560px;
+  min-height:78svh;
+  display:flex;
+  align-items:center;
+  padding:4vh 0 7vh;
+  margin:0;
+  background:#eee9e4;
+  isolation:isolate;
+}
+.ed-manifesto-scroll .ed-manifesto-title h2{
+  width:100%;
+  max-width:100%;
+  overflow-wrap:normal;
+  font-size:clamp(68px,12.4vw,184px);
+  line-height:.78;
+}
+.ed-manifesto-scroll .ed-manifesto-content{
+  position:relative;
+  z-index:5;
+  background:#eee9e4;
+  padding-top:4vh;
+  margin-top:0;
+}
+.ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-grid{
+  display:block;
+  width:100%;
+  max-width:960px;
+  margin:0 0 0 auto;
+  padding:8vh 0 12vh;
+}
+.ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-copy{
+  max-width:100%;
+  font-size:clamp(27px,4.2vw,58px);
+  line-height:1.14;
+  letter-spacing:-.065em;
+}
+@media (min-width:641px) and (max-width:1100px){
+  .ed-manifesto-scroll .ed-manifesto-title{
+    height:72vh;
+    min-height:560px;
+    min-height:72svh;
+  }
+  .ed-manifesto-scroll .ed-manifesto-title h2{
+    font-size:clamp(64px,11vw,124px);
+    line-height:.82;
+  }
+  .ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-grid{
+    max-width:88%;
+    padding-top:7vh;
+  }
+  .ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-copy{
+    font-size:clamp(30px,4.5vw,48px);
+  }
+}
+@media (max-width:640px){
+  .ed-manifesto-scroll .ed-manifesto-title{
+    height:64vh;
+    min-height:440px;
+    min-height:64svh;
+    padding:3vh 0 6vh;
+  }
+  .ed-manifesto-scroll .ed-manifesto-title h2{
+    font-size:clamp(54px,15.5vw,96px);
+    line-height:.84;
+    letter-spacing:-.09em;
+  }
+  .ed-manifesto-scroll .ed-manifesto-content{
+    padding-top:2vh;
+  }
+  .ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-grid{
+    max-width:100%;
+    padding:5vh 0 9vh;
+  }
+  .ed-manifesto-scroll .ed-manifesto-content .ed-manifesto-copy{
+    font-size:clamp(25px,7.1vw,38px);
+    line-height:1.2;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  .ed-manifesto-scroll .ed-manifesto-title{position:relative;top:auto}
+}
