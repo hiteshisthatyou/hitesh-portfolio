@@ -2988,3 +2988,34 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-world-typed{font-size:clamp(43px,11.3vw,84px);gap:.08em}
   .ed-world-typed-line{line-height:.95}
 }
+
+
+/* Photography rhythm: compact manifesto and sequential frame reveals. */
+.ed-photo{
+  padding:clamp(46px,5.2vw,76px) 7vw clamp(58px,6vw,86px);
+}
+.ed-photo .ed-world-sequence,
+.ed-photo .ed-world-stage{
+  height:68vh;
+  min-height:460px;
+}
+.ed-photo .ed-world-stage{
+  padding:clamp(30px,4vh,48px) 0;
+}
+.ed-photo .ed-photo-head{
+  padding:clamp(22px,3vh,34px) 0 clamp(22px,3vw,34px);
+  margin:0;
+}
+.ed-photo .ed-photo-head>p{margin:0;max-width:720px}
+.ed-photo .ed-photo-grid{margin-top:0}
+.ed-photo .ed-photo-grid button{will-change:transform,opacity}
+@media(max-width:760px){
+  .ed-photo{padding:42px 5vw 56px}
+  .ed-photo .ed-world-sequence,
+  .ed-photo .ed-world-stage{height:62svh;min-height:420px}
+  .ed-photo .ed-world-stage{padding:28px 0}
+  .ed-photo .ed-photo-head{padding:20px 0 24px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ed-photo .ed-photo-grid button{opacity:1!important;visibility:visible!important;transform:none!important}
+}
