@@ -2789,3 +2789,133 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-journey-scene{position:relative;inset:auto;display:block;opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;padding:28px 22px}
   .ed-journey-scene h2{font-size:clamp(42px,10vw,84px)}
 }
+
+
+/* Career experience cards: pinned, overlapping chapters with scroll-revealed field notes. */
+.ed-career-stack{
+  position:relative;
+  height:100vh;
+  min-height:650px;
+  overflow:visible;
+}
+.ed-career-stack-stage{
+  position:relative;
+  height:100vh;
+  min-height:650px;
+  display:block;
+  overflow:hidden;
+  isolation:isolate;
+  background:#d9cec7;
+}
+.ed-career-stack-card{
+  position:absolute;
+  inset:clamp(18px,4vw,54px);
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr) minmax(140px,22%);
+  gap:clamp(16px,3vw,42px);
+  align-items:start;
+  padding:clamp(22px,4vw,64px);
+  background:#eee9e4;
+  color:#171615;
+  border:1px solid #c9beb7;
+  box-shadow:0 24px 80px #211b1728;
+  overflow:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+  will-change:transform,opacity;
+}
+.ed-career-stack-card:nth-child(2){background:#d2c7c0}
+.ed-career-stack-card:nth-child(3){background:#c7bbb3}
+.ed-career-stack-card .ed-career-number{
+  font:12px 'DM Mono',monospace;
+  padding-top:9px;
+}
+.ed-career-stack-card .ed-career-main{min-width:0}
+.ed-career-stack-card .ed-career-main>small{
+  font:11px 'DM Mono',monospace;
+  letter-spacing:.08em;
+}
+.ed-career-stack-card .ed-career-main h3{
+  font:900 clamp(54px,10vw,144px)/.9 Manrope,sans-serif;
+  letter-spacing:-.09em;
+  margin:clamp(18px,4vh,40px) 0 8px;
+}
+.ed-career-stack-card .ed-career-main h4{
+  font-size:clamp(15px,2vw,22px);
+  font-weight:500;
+  margin:0 0 18px;
+}
+.ed-career-stack-card .ed-career-main>p{
+  max-width:760px;
+  font-size:clamp(16px,2vw,23px);
+  line-height:1.35;
+  color:#625952;
+  margin:0;
+}
+.ed-career-stack-card .ed-career-notes{margin-top:clamp(24px,5vh,54px)}
+.ed-career-stack-card .ed-career-notes-label{
+  font:10px 'DM Mono',monospace;
+  letter-spacing:.12em;
+}
+.ed-career-stack-card .ed-career-notes ul{
+  list-style:none;
+  margin:14px 0 0;
+  padding:0;
+  display:grid;
+  gap:10px;
+  max-width:850px;
+}
+.ed-career-stack-card .ed-career-notes li{
+  font-size:clamp(13px,1.4vw,17px);
+  line-height:1.4;
+  padding-left:18px;
+  position:relative;
+}
+.ed-career-stack-card .ed-career-notes li:before{
+  content:"↳";
+  position:absolute;
+  left:0;
+  color:#b59a23;
+}
+.ed-career-stack-card .ed-career-proof{
+  align-self:end;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  padding-bottom:8px;
+}
+.ed-career-stack-card .ed-career-proof strong{
+  font:800 clamp(24px,4vw,54px)/1 Manrope,sans-serif;
+  letter-spacing:-.07em;
+}
+.ed-career-stack-card .ed-career-proof span{
+  font-size:12px;
+  line-height:1.35;
+  color:#625952;
+}
+@media(max-width:760px){
+  .ed-career-stack,.ed-career-stack-stage{height:100svh;min-height:620px}
+  .ed-career-stack-card{
+    inset:14px;
+    grid-template-columns:28px minmax(0,1fr);
+    grid-template-rows:auto 1fr auto;
+    gap:10px;
+    padding:20px 16px;
+    overflow-y:auto;
+  }
+  .ed-career-stack-card .ed-career-number{grid-column:1;grid-row:1}
+  .ed-career-stack-card .ed-career-main{grid-column:2;grid-row:1 / span 2}
+  .ed-career-stack-card .ed-career-main h3{font-size:clamp(48px,13vw,88px);margin:22px 0 8px}
+  .ed-career-stack-card .ed-career-main>p{font-size:15px}
+  .ed-career-stack-card .ed-career-notes{margin-top:24px}
+  .ed-career-stack-card .ed-career-notes li{font-size:12px;line-height:1.35}
+  .ed-career-stack-card .ed-career-proof{grid-column:2;grid-row:3;align-self:end;flex-direction:row;align-items:baseline;flex-wrap:wrap}
+  .ed-career-stack-card .ed-career-proof strong{font-size:28px}
+  .ed-career-stack-card .ed-career-proof span{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ed-career-stack,.ed-career-stack-stage{height:auto;min-height:0}
+  .ed-career-stack-stage{display:grid;gap:14px;padding:14px;overflow:visible}
+  .ed-career-stack-card{position:relative;inset:auto;display:grid;min-height:500px;opacity:1!important;visibility:visible!important;transform:none!important}
+  .ed-career-stack-card .ed-career-notes{opacity:1!important;visibility:visible!important;transform:none!important}
+}
