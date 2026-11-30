@@ -2974,3 +2974,12 @@ body{background:var(--paper);font-family:'Space Grotesk',sans-serif;letter-spaci
   .ed-world-stage{height:auto;min-height:0;padding:80px 20px}
   .ed-world-char{opacity:1!important;visibility:visible!important;transform:none!important}
 }
+
+
+/* Two-line composition: THE WORLD / IS THE BRIEF. */
+.ed-world-typed{display:flex;flex-direction:column;align-items:flex-start;gap:.02em}
+.ed-world-typed-line{display:block;white-space:nowrap;line-height:.88}
+@media(max-width:760px){
+  .ed-world-typed{font-size:clamp(43px,11.3vw,84px);gap:.08em}
+  .ed-world-typed-line{line-height:.95}
+}
